@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#090909" />
-  <meta name="description" content="Menú de La Cantina del Arte" />
-  <title>La Cantina del Arte | Menú</title>
+  <meta name="description" content="Menú de Cantina y Parrilla · Academia de Arte Argentina" />
+  <title>Cantina y Parrilla | Menú</title>
   <style>
     :root{
       --bg:#090909;
@@ -100,7 +100,8 @@
     <header>
       <img class="brand-logo" src="logo-cantina.png" alt="Logo de La Cantina del Arte">
       <div class="eyebrow"><span class="dot"></span> Menú digital</div>
-      <h1><span class="accent">La Cantina del Arte</span></h1>
+      <h1><span class="accent">Cantina y Parrilla</span></h1>
+      <p class="tagline">Academia de Arte Argentina</p>
       <p class="tagline">El canto es la voz del alma</p>
       <div class="rule"></div>
     </header>
@@ -108,6 +109,7 @@
     <nav aria-label="Secciones del menú">
       <a href="#menu-1">Ver página 1</a>
       <a href="#menu-2">Ver página 2</a>
+      <a id="menu3-nav" href="#menu-3" hidden>Ver página 3</a>
     </nav>
 
     <section id="menu-1" class="menu-page" aria-label="Página 1 del menú">
@@ -118,8 +120,12 @@
       <img src="menu-2.png" alt="Página 2 del menú de La Cantina del Arte" loading="lazy" decoding="async" />
     </section>
 
+    <section id="menu-3" class="menu-page" aria-label="Página 3 del menú" hidden>
+      <img data-src="menu-3.png" alt="Página 3 del menú de Cantina y Parrilla" loading="eager" decoding="async" />
+    </section>
+
     <p class="hint">Tocá una página para ampliarla.</p>
-    <footer>La Cantina del Arte · Menú sujeto a disponibilidad</footer>
+    <footer>Cantina y Parrilla · Academia de Arte Argentina · Menú sujeto a disponibilidad</footer>
   </main>
 
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Vista ampliada del menú">
@@ -137,6 +143,23 @@
         viewer.classList.add('open');
         document.body.style.overflow = 'hidden';
       });
+    });
+    // La tercera página se muestra solamente cuando exista menu-3.png.
+    const thirdPage = document.querySelector('#menu-3');
+    const thirdImage = thirdPage.querySelector('img');
+    const thirdLink = document.querySelector('#menu3-nav');
+    thirdImage.addEventListener('load', () => {
+      thirdPage.hidden = false;
+      thirdLink.hidden = false;
+    });
+    thirdImage.addEventListener('error', () => {
+      thirdPage.hidden = true;
+      thirdLink.hidden = true;
+    });
+    // Evita que el navegador muestre precios anteriores guardados en caché.
+    document.querySelectorAll('.menu-page img').forEach(img => {
+      const filename = img.getAttribute('data-src') || img.getAttribute('src');
+      img.src = filename + '?v=' + Date.now();
     });
     function closeModal(){
       viewer.classList.remove('open');
